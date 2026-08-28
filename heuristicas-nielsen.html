@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablero de Heurísticas de Nielsen — Clue</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Consigna TI · Digital House / UdeSA</div>
+    <h1>Evaluación de Heurísticas de Nielsen aplicadas a Clue</h1>
+    <p class="subtitle">
+      Auditoría heurística de la app real <strong>Clue</strong> usando las 10 heurísticas de
+      Jakob Nielsen y la escala de severidad de la cátedra (0 = no hay problema · 1 = cosmético ·
+      2 = media prioridad · 3 = alta prioridad · 4 = catástrofe de usabilidad).
+    </p>
+    <nav class="tabs">
+      <a href="index.html">Tablero: Leyes UX</a>
+      <a href="heuristicas-nielsen.html" class="active">Tablero: Heurísticas de Nielsen</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="legend">
+    <div class="item"><span class="dot ok"></span> Severidad 0 — cumple</div>
+    <div class="item"><span class="dot warn"></span> Severidad 1 — cosmético</div>
+    <div class="item"><span class="dot bad"></span> Severidad 2 — media prioridad</div>
+    <div class="item"><span class="dot bad-strong"></span> Severidad 3 — alta prioridad</div>
+    <div class="item"><span class="dot na"></span> Sin evidencia en las capturas</div>
+  </div>
+
+  <section class="group">
+    <h2>H1 · Visibilidad del estado del sistema</h2>
+    <p class="desc">"Mantener a los usuarios informados sobre lo que está pasando, con retroalimentación adecuada en un tiempo razonable."</p>
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/track-entry.png" alt="Botón Save apagado con datos ya cargados"></div>
+        <div class="body">
+          <div class="title-row"><h3>Botón "Save" sin estado claro</h3><span class="badge bad-strong">Severidad 3</span></div>
+          <p class="finding">Con Heavy, Pad, Exhausted y Cramps ya seleccionados, el botón "Save" se muestra en gris apagado, con la misma apariencia que tendría deshabilitado. El sistema no comunica si el guardado está disponible o no.</p>
+          <div class="screens-used">Captura: track-entry.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/onboard-welcome.png" alt="Indicador de progreso solo en la primera pantalla"></div>
+        <div class="body">
+          <div class="title-row"><h3>Progreso del registro no visible</h3><span class="badge bad">Severidad 2</span></div>
+          <p class="finding">Solo la primera pantalla del onboarding muestra un indicador de pasos (3 puntitos arriba). A partir de la segunda pantalla, en un flujo de más de 10 pasos hasta terminar el registro, el usuario pierde toda noción de cuánto falta.</p>
+          <div class="screens-used">Comparar: onboard-welcome.png contra el resto de las pantallas onboard-*.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/home-cycle.png" alt="Estado del ciclo prominente en el home"></div>
+        <div class="body">
+          <div class="title-row"><h3>Estado del ciclo bien visible</h3><span class="badge ok">Severidad 0</span></div>
+          <p class="finding">El home comunica con tipografía grande y contraste alto "Your next period is due 14 Sep" y el día del ciclo actual — buen cumplimiento de esta heurística en la pantalla principal.</p>
+          <div class="screens-used">Captura: home-cycle.png</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H2 · Correspondencia entre el sistema y el mundo real</h2>
+    <p class="desc">"Hablar el lenguaje del usuario, con palabras, frases y conceptos familiares."</p>
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/more-menu-1.png" alt="More Menu con datos de perfil"></div>
+        <div class="body">
+          <div class="title-row"><h3>"More Menu" no corresponde con su contenido</h3><span class="badge warn">Severidad 1</span></div>
+          <p class="finding">El header dice "More Menu" (sugiere opciones varias), pero lo primero que muestra es el perfil personal (nombre y mail). Un usuario esperaría un título como "Cuenta" o "Perfil".</p>
+          <div class="screens-used">Captura: more-menu-1.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/onboard-att-priming.png" alt="Pantalla de priming antes del permiso de tracking"></div>
+        <div class="body">
+          <div class="title-row"><h3>El permiso de tracking se presenta disfrazado</h3><span class="badge bad">Severidad 2</span></div>
+          <p class="finding">Antes de mostrar el diálogo real de iOS (que sí es honesto: "activity across other companies' apps and websites"), Clue muestra una pantalla propia titulada "Help us spread the word" con lenguaje de comunidad ("empower more people like you"). El usuario llega al permiso real sin haber entendido, en la pantalla anterior, que se trata de tracking publicitario.</p>
+          <div class="screens-used">Comparar: onboard-att-priming.png con onboard-att-system.png</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H3 · Control y libertad del usuario</h2>
+    <p class="desc">"Ofrecer salidas de emergencia claramente marcadas para cuando el usuario elige una función por error."</p>
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/onboard-birthyear.png" alt="Flecha de volver atrás en el onboarding"></div>
+        <div class="body">
+          <div class="title-row"><h3>Botón "atrás" consistente en el registro</h3><span class="badge ok">Severidad 0</span></div>
+          <p class="finding">Prácticamente todas las pantallas del flujo de registro tienen una flecha de volver arriba a la izquierda, dándole al usuario salida en cualquier paso.</p>
+          <div class="screens-used">Captura: onboard-birthyear.png (patrón repetido en el resto del flujo)</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H4 · Consistencia y estándares</h2>
+    <p class="desc">"Seguir las convenciones de la plataforma; no hacer que el usuario se pregunte si distintas palabras, situaciones o acciones significan lo mismo."</p>
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/tracked-modal.png" alt="Botón Edit interrumpiendo la lista de datos"></div>
+        <div class="body">
+          <div class="title-row"><h3>El botón "Edit" rompe el patrón de la lista</h3><span class="badge bad">Severidad 2</span></div>
+          <p class="finding">Period, Collection method, Energy y Pain se presentan como filas con chevron ">". "Edit" corta esa secuencia como un botón sólido, distinto a todo lo anterior, justo antes de la fila "Sex life" — puede pasar desapercibido como fila de datos y no como acción.</p>
+          <div class="screens-used">Captura: tracked-modal.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/home-menu-icon.png" alt="Ícono de menú no estándar"></div>
+        <div class="body">
+          <div class="title-row"><h3>Ícono de cuenta fuera de convención</h3><span class="badge bad-strong">Severidad 3</span></div>
+          <p class="finding">Ni sigue la convención de ☰ (menú) ni la de avatar (perfil). Mismo hallazgo que en el tablero de Leyes UX bajo Ley de Jakob — acá se lo mide como quiebre de estándar de plataforma.</p>
+          <div class="screens-used">Capturas: home-menu-icon.png, more-menu-1.png</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H5 · Prevención de errores</h2>
+    <p class="desc">"Diseño que prevenga que los problemas ocurran, mejor que buenos mensajes de error."</p>
+    <div class="board">
+      <div class="card">
+        <div class="body">
+          <div class="title-row"><h3>Sin evidencia relevada</h3><span class="badge na">Sin evaluar</span></div>
+          <p class="finding">No se capturaron pantallas con formularios en estado inválido (por ejemplo, un mail mal formado en el registro por email) que permitan evaluar esta heurística con precisión. Queda pendiente si se consigue esa captura.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H6 · Reconocimiento antes que recuerdo</h2>
+    <p class="desc">"Minimizar la carga de memoria del usuario haciendo visibles objetos, acciones y opciones."</p>
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/home-menu-icon.png" alt="Ícono ambiguo que obliga a recordar"></div>
+        <div class="body">
+          <div class="title-row"><h3>Hay que recordar qué hace el ícono, no reconocerlo</h3><span class="badge bad-strong">Severidad 3</span></div>
+          <p class="finding">Encontrar dónde vive la cuenta / cerrar sesión requirió prueba y error real durante esta auditoría. Una vez descubierto, hay que recordarlo para la próxima — el ícono no lo comunica por sí mismo.</p>
+          <div class="screens-used">Capturas: home-menu-icon.png, more-menu-1.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/calendar-month.png" alt="Calendario con puntos de colores sin leyenda"></div>
+        <div class="body">
+          <div class="title-row"><h3>Puntos de color en el calendario sin leyenda</h3><span class="badge bad">Severidad 2</span></div>
+          <p class="finding">Los días del calendario muestran puntitos naranjas, azules, rojos y verdes (síntomas registrados), pero en esta vista no hay una referencia visible de qué representa cada color — el usuario tiene que recordarlo de memoria.</p>
+          <div class="screens-used">Captura: calendar-month.png</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H7 · Flexibilidad y eficiencia de uso</h2>
+    <p class="desc">"Aceleradores — invisibles para el usuario novato — que agilizan la interacción para el usuario experto."</p>
+    <div class="board">
+      <div class="card">
+        <div class="body">
+          <div class="title-row"><h3>Sin evidencia relevada</h3><span class="badge na">Sin evaluar</span></div>
+          <p class="finding">Las capturas disponibles no muestran atajos, gestos alternativos o modos de acceso rápido pensados para usuarios frecuentes. No hay elementos suficientes para afirmar si Clue cumple o no esta heurística.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H8 · Diseño estético y minimalista</h2>
+    <p class="desc">"Eliminar información irrelevante o raramente necesaria; cada unidad extra de información compite con la relevante."</p>
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/content.png" alt="Banner de paywall tapando contenido"></div>
+        <div class="body">
+          <div class="title-row"><h3>Banners flotantes tapan contenido</h3><span class="badge bad">Severidad 2</span></div>
+          <p class="finding">El banner morado "Unlock all articles" / "Get Clue Plus" queda fijo sobre el contenido y tapa texto real en al menos tres pantallas distintas (Content, Insights y More Menu) — no es un caso aislado, es un patrón que se repite en toda la app.</p>
+          <div class="screens-used">Capturas: content.png, insights.png, more-menu-2.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/home-cycle.png" alt="Banner de Apple Watch sobre el home"></div>
+        <div class="body">
+          <div class="title-row"><h3>Promoción de wearable antes del contenido principal</h3><span class="badge warn">Severidad 1</span></div>
+          <p class="finding">El banner "Sync your Apple Watch with Clue" ocupa buena parte de la pantalla apenas se abre la app, empujando hacia abajo el estado del ciclo (la información que el usuario probablemente vino a buscar).</p>
+          <div class="screens-used">Captura: home-cycle.png</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H9 · Ayudar a reconocer, diagnosticar y recuperarse de errores</h2>
+    <p class="desc">"Los mensajes de error deben expresarse en lenguaje llano, indicar el problema con precisión y sugerir una solución."</p>
+    <div class="board">
+      <div class="card">
+        <div class="body">
+          <div class="title-row"><h3>Sin evidencia relevada</h3><span class="badge na">Sin evaluar</span></div>
+          <p class="finding">No se relevó ningún estado de error real (login fallido, campo inválido, falla de red) en las capturas disponibles. No corresponde afirmar nada sobre esta heurística sin esa evidencia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>H10 · Ayuda y documentación</h2>
+    <p class="desc">"Cuando es necesaria, la ayuda debe ser fácil de buscar, estar enfocada en la tarea del usuario y no ser excesivamente extensa."</p>
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/content.png" alt="Sección de contenido mayormente bloqueada"></div>
+        <div class="body">
+          <div class="title-row"><h3>Contenido de ayuda mayormente bloqueado</h3><span class="badge warn">Severidad 1</span></div>
+          <p class="finding">La pestaña Content sí ofrece buscador y artículos, pero gran parte queda detrás de "Unlock all articles" — el recurso de ayuda/documentación existe, pero su alcance real para una usuaria free es limitado.</p>
+          <div class="screens-used">Captura: content.png</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="note-box">
+    <strong>Nota metodológica:</strong> las heurísticas H5, H7 y H9 se dejaron marcadas como "sin evaluar" a propósito — no se relevaron capturas con evidencia suficiente (errores, atajos de usuario experto) para calificarlas sin inventar. Si se consiguen esas pantallas, se pueden sumar como nuevas tarjetas siguiendo el mismo formato.
+  </div>
+
+  <footer class="page">
+    Trabajo práctico — Leyes UX, Gestalt y Heurísticas de Nielsen · Digital House / Universidad de San Andrés.
+    Ver también el <a href="index.html">tablero de Leyes UX</a>.
+  </footer>
+
+</div>
+
+</body>
+</html>

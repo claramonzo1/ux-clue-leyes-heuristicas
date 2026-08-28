@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tablero de Leyes UX — Clue</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">Consigna TI · Digital House / UdeSA</div>
+    <h1>Evaluación de Leyes UX aplicadas a Clue</h1>
+    <p class="subtitle">
+      Auditoría de la app real <strong>Clue</strong> (seguimiento de ciclo menstrual) contra los
+      principios de Gestalt y las leyes UX vistas en clase. Cada tarjeta cita la captura real
+      donde se observó el comportamiento — sin inventar hallazgos que no estén respaldados
+      por una pantalla concreta.
+    </p>
+    <nav class="tabs">
+      <a href="index.html" class="active">Tablero: Leyes UX</a>
+      <a href="heuristicas-nielsen.html">Tablero: Heurísticas de Nielsen</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="legend">
+    <div class="item"><span class="dot ok"></span> Cumple</div>
+    <div class="item"><span class="dot warn"></span> Cumple con matices</div>
+    <div class="item"><span class="dot bad"></span> No cumple</div>
+    <div class="item"><span class="dot bad-strong"></span> No cumple — prioridad alta</div>
+    <div class="item"><span class="dot na"></span> Sin evidencia suficiente en las capturas</div>
+  </div>
+
+  <section class="group">
+    <h2>01 · Principios de la Gestalt</h2>
+    <p class="desc">Cómo agrupa y organiza Clue la información visualmente, según lo visto en la clase de Percepción y Gestalt.</p>
+
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/home-cycle.png" alt="Home de Clue, barra de navegación inferior"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Proximidad</h3>
+            <span class="badge ok">Cumple</span>
+          </div>
+          <p class="def">"Los objetos que se encuentran cercanos entre ellos son percibidos como grupo."</p>
+          <p class="finding">Los 5 íconos de la barra inferior (Cycle, Calendar, Track, Insights, Content) están agrupados a distancia uniforme y pegados al borde inferior, por lo que se leen de inmediato como un único bloque de navegación.</p>
+          <div class="screens-used">Captura: home-cycle.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/track-entry.png" alt="Pantalla de carga de intensidad de período"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Similitud</h3>
+            <span class="badge warn">Cumple con matices</span>
+          </div>
+          <p class="def">"Los objetos con atributos similares, como color, tamaño o forma, son percibidos como grupo."</p>
+          <p class="finding">Las opciones Light / Medium / Heavy / Super heavy usan el mismo ícono (gota) variando solo el nivel de relleno para indicar intensidad — buen uso de Similitud. El matiz: la diferencia entre "Light" y "Medium" es sutil (poco contraste de relleno), lo que puede ser difícil de distinguir a simple vista.</p>
+          <div class="screens-used">Captura: track-entry.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/home-cycle.png" alt="Anillo de ciclo con banda de color continua"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Continuidad</h3>
+            <span class="badge ok">Cumple</span>
+          </div>
+          <p class="def">"Las figuras u objetos que están alineados juntos para aparecer como continuos."</p>
+          <p class="finding">La banda de color que representa la fase del ciclo fluye de forma continua alrededor del anillo (y se repite en el calendario semanal de arriba), permitiendo seguir visualmente el recorrido del ciclo sin cortes.</p>
+          <div class="screens-used">Captura: home-cycle.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/calendar-month.png" alt="Vista de calendario mensual"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Conexión</h3>
+            <span class="badge na">Sin evidencia clara</span>
+          </div>
+          <p class="def">"Los objetos que están conectados entre ellos son percibidos como un grupo."</p>
+          <p class="finding">No se identificó en las pantallas relevadas un uso explícito de líneas o conectores entre elementos que amerite evaluar esta ley. Se deja marcado como pendiente de evidencia en vez de forzar un hallazgo.</p>
+          <div class="screens-used">Sin captura asociada</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/tracked-modal.png" alt="Modal de datos registrados"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Cercados</h3>
+            <span class="badge na">Sin evidencia clara</span>
+          </div>
+          <p class="def">"Los objetos que están cercados o que tienen un límite a su alrededor son percibidos como grupo."</p>
+          <p class="finding">Las filas del modal "Tracked on 19 Aug" usan separadores finos, no un cercado (borde/fondo) claro que agrupe subconjuntos de datos. No alcanza como evidencia sólida a favor o en contra.</p>
+          <div class="screens-used">Sin captura concluyente</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/onboard-welcome.png" alt="Pantalla de bienvenida con anillo de ciclo de ejemplo"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Cerramiento</h3>
+            <span class="badge na">Sin evidencia clara</span>
+          </div>
+          <p class="def">"Las figuras abiertas son percibidas como cerradas, completas y regulares siempre que puedan ser interpretadas así."</p>
+          <p class="finding">El anillo de ciclo no está completamente cerrado (hay un corte donde arranca el ícono de gota), pero no encontramos una captura que muestre con claridad si el cerebro "completa" esa figura de forma intencional en el diseño. Queda sin evaluar por falta de evidencia concluyente.</p>
+          <div class="screens-used">Sin captura concluyente</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="group">
+    <h2>02 · Leyes UX</h2>
+    <p class="desc">Las cuatro leyes con definición propia vistas en la clase: Jakob, Fitts, Hick y Tesler.</p>
+
+    <div class="board">
+
+      <div class="card">
+        <div class="shot"><img src="images/home-menu-icon.png" alt="Ícono de menú ambiguo en el home"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Ley de Jakob</h3>
+            <span class="badge bad-strong">No cumple — prioridad alta</span>
+          </div>
+          <p class="def">"Los usuarios esperan que las interfaces se comporten de manera predecible, similar a otras apps y sitios web que ya usaron."</p>
+          <p class="finding">
+            El ícono para acceder a cuenta / cerrar sesión (dos rayas, arriba a la derecha del home) no coincide con ninguna de las dos convenciones que el usuario ya trae de otras apps: ni es el ☰ de tres líneas ("menú de navegación"), ni es un avatar o inicial ("perfil"). En la prueba real, esto hizo que la tarea de encontrar el mail registrado y cerrar sesión se resolviera por prueba y error, no por reconocimiento. Al tocarlo, además, se abre una pantalla titulada <em>"More Menu"</em> cuyo primer contenido es el perfil (nombre y mail) — el título tampoco corresponde con lo que hay adentro.
+          </p>
+          <div class="screens-used">Capturas: home-menu-icon.png, more-menu-1.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/onboard-signup-methods.png" alt="Botones grandes de sign up"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Ley de Fitts</h3>
+            <span class="badge ok">Cumple</span>
+          </div>
+          <p class="def">"Un elemento será más fácil de seleccionar si es grande y no requiere mucho desplazamiento."</p>
+          <p class="finding">En todo el flujo de registro, los botones principales (Create account, Next, Continue, Sign up with Apple/Google/email) son de ancho completo y están ubicados en la zona baja de la pantalla, fácilmente alcanzable con el pulgar.</p>
+          <div class="screens-used">Capturas: onboard-welcome.png, onboard-signup-methods.png, onboard-birthyear.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/onboard-goals.png" alt="Pantalla de selección de objetivos"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Ley de Hick</h3>
+            <span class="badge warn">Cumple con matices</span>
+          </div>
+          <p class="def">"Cuantas más opciones, más difícil" — el tiempo de decisión aumenta con el número de alternativas.</p>
+          <p class="finding">
+            El registro está bien fragmentado: en vez de un formulario largo, cada pantalla pide una sola decisión acotada (objetivo, frecuencia del período, qué trackear), lo que reduce la carga cognitiva por paso. El matiz: la pantalla "You and Clue" agrupa 3 checkboxes de consentimiento obligatorios antes de poder avanzar, sumando fricción justo antes de elegir el método de registro.
+          </p>
+          <div class="screens-used">Capturas: onboard-goals.png, onboard-consent.png, onboard-track-priorities.png</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="shot"><img src="images/track-entry.png" alt="Pantalla de carga de síntomas por categorías"></div>
+        <div class="body">
+          <div class="title-row">
+            <h3>Ley de Tesler</h3>
+            <span class="badge ok">Cumple</span>
+          </div>
+          <p class="def">"Toda tarea tiene una complejidad inherente; una vez alcanzado el límite de simplificación, esa complejidad solo puede moverse, no eliminarse."</p>
+          <p class="finding">Registrar un ciclo implica muchas variables (flujo, spotting, sensaciones, energía, dolor, vida sexual). En vez de esconder esa complejidad, Clue la organiza en secciones categorizadas y colapsables dentro de una misma pantalla de carga, moviendo la complejidad a una estructura navegable en vez de eliminarla de forma artificial.</p>
+          <div class="screens-used">Captura: track-entry.png</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="note-box">
+    <strong>Nota metodológica:</strong> esta evaluación se hizo sobre capturas reales de la app Clue (no sobre un prototipo propio). Las leyes/principios marcados como "sin evidencia clara" se dejaron así a propósito: no se relevó ninguna pantalla que permita afirmar con precisión si Clue cumple o no esa ley en particular, y preferimos dejarlo pendiente antes que inventar un hallazgo.
+  </div>
+
+  <footer class="page">
+    Trabajo práctico — Leyes UX, Gestalt y Heurísticas de Nielsen · Digital House / Universidad de San Andrés.
+    Ver también el <a href="heuristicas-nielsen.html">tablero de Heurísticas de Nielsen</a>.
+  </footer>
+
+</div>
+
+</body>
+</html>
